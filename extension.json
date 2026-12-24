@@ -1,0 +1,22 @@
+{
+  "id": "files",
+  "name": "Files",
+  "version": "1.0.0",
+  "author": "Zrzur",
+  "license": "PolyForm-Perimeter-1.0.0",
+  "icon": "art/icon.png",
+  "description": "Search all files of a server, see what takes the space, fetch files from an address and get earlier versions back.",
+  "keywords": ["files", "search", "versions", "download", "disk"],
+  "provider": "Files\\FilesProvider",
+  "autoload": { "Files\\": "php/" },
+  "requires": { "panel": "^2.0", "php": "^8.4", "sdk": "^2.0" },
+  "ui": {
+    "entry": "dist/client.js",
+    "mode": "native",
+    "prefix": "filesx",
+    "views": ["server.files.editor"],
+    "screens": [
+      { "id": "main", "area": "server", "path": "file-tools", "permission": ["file.read"], "when": { "runtime": true }, "nav": { "label": "File tools", "icon": "folder-search", "order": 41 } }
+    ]
+  }
+}

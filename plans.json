@@ -1,0 +1,40 @@
+{
+    "version": 1,
+    "games": "all",
+    "closing": "stays",
+    "limits": {
+        "parts": {
+            "type": "choices",
+            "of": [
+                "search",
+                "space",
+                "pull",
+                "versions",
+                "helps"
+            ],
+            "default": [
+                "search",
+                "space",
+                "pull",
+                "versions",
+                "helps"
+            ]
+        },
+        "pull_size": {
+            "type": "number",
+            "min": 0,
+            "max": 1000000,
+            "default": 0,
+            "unit": "MB",
+            "none": 0
+        },
+        "version_days": {
+            "type": "number",
+            "min": 0,
+            "max": 3650,
+            "default": 0,
+            "unit": "",
+            "none": 0
+        }
+    }
+}

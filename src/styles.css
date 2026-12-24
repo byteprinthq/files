@@ -1,0 +1,928 @@
+/* Your classes start with filesx: so they never touch the panel's. The colours are the panel's, so every theme fits. */
+@import 'tailwindcss/theme.css' layer(theme) prefix(filesx);
+@import 'tailwindcss/utilities.css' layer(utilities) prefix(filesx);
+@import '@pterodactyl/sdk/theme.css';
+@source './**/*.{ts,tsx}';
+
+/* The quiet colour of the panel is too weak on its cards for small text. */
+.filesx-page,
+.filesx-form,
+.filesx-preview,
+.filesx-toolbar,
+.filesx-editor,
+.filesx-help,
+.filesx-wrong {
+    --filesx-quiet: color-mix(in oklab, var(--muted-foreground) 25%, var(--foreground));
+    --filesx-bad: color-mix(in oklab, var(--destructive) 60%, var(--foreground));
+}
+.filesx-soft {
+    color: var(--filesx-quiet, var(--muted-foreground));
+}
+.filesx-page {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.filesx-page button,
+.filesx-form button,
+.filesx-editor .filesx-over button,
+.filesx-toolbar button,
+.filesx-acts button,
+.filesx-rename {
+    text-transform: none;
+    letter-spacing: normal;
+}
+.filesx-box {
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--card);
+    color: var(--card-foreground);
+}
+.filesx-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+.filesx-page label:not(.filesx-check),
+.filesx-form label:not(.filesx-check) {
+    text-transform: none;
+    letter-spacing: normal;
+}
+.filesx-acts {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 12px;
+}
+.filesx-acts button {
+    min-height: 40px;
+}
+.filesx-asked {
+    overflow-wrap: anywhere;
+}
+.filesx-stay {
+    font-weight: 500;
+    color: var(--foreground);
+}
+.filesx-clear {
+    align-self: flex-start;
+}
+.filesx-heading {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.35;
+}
+.filesx-help {
+    margin-top: 6px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--filesx-quiet, var(--muted-foreground));
+}
+.filesx-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 12px;
+}
+.filesx-log {
+    margin-top: 12px;
+}
+.filesx-versions-help {
+    margin-top: 0;
+    max-width: 75ch;
+}
+.filesx-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 40px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* The parts of the page. What is open has an edge in the accent colour. */
+.filesx-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 4px;
+    border-bottom: 1px solid var(--border);
+}
+.filesx-tab {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 14px;
+    white-space: nowrap;
+    text-decoration: none;
+    color: var(--filesx-quiet, var(--muted-foreground));
+    transition: color 140ms ease-out;
+}
+.filesx-tab:hover,
+.filesx-tab[aria-current] {
+    color: var(--foreground);
+}
+.filesx-tab::after {
+    content: '';
+    position: absolute;
+    inset-inline: 10px;
+    bottom: 0;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--primary);
+    opacity: 0;
+    transform: scaleX(0.4);
+    transition: opacity 160ms ease-out, transform 160ms ease-out;
+}
+.filesx-tab[aria-current]::after {
+    opacity: 1;
+    transform: none;
+}
+
+/* Words that act, without a button's body. */
+.filesx-quiet {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    font-size: 14px;
+    color: var(--foreground);
+    text-decoration: underline;
+    text-decoration-color: var(--border);
+    text-underline-offset: 4px;
+    cursor: pointer;
+    transition: text-decoration-color 140ms ease-out, opacity 140ms ease-out;
+}
+.filesx-quiet:hover {
+    text-decoration-color: currentColor;
+}
+.filesx-quiet:active {
+    opacity: 0.7;
+}
+.filesx-plain {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    color: var(--filesx-quiet, var(--muted-foreground));
+    cursor: pointer;
+    transition: color 140ms ease-out, transform 140ms ease-out;
+}
+.filesx-plain:hover {
+    color: var(--foreground);
+}
+.filesx-plain:active {
+    transform: scale(0.92);
+}
+.filesx-dot {
+    flex-shrink: 0;
+    width: 8px;
+    height: 8px;
+    border-radius: 4px;
+    background: var(--muted-foreground);
+}
+
+/* Search */
+.filesx-results {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.filesx-sum {
+    min-height: 24px;
+}
+.filesx-found {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.filesx-hit {
+    padding: 4px 16px;
+    content-visibility: auto;
+    contain-intrinsic-size: auto 90px;
+}
+.filesx-hit-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 40px;
+}
+.filesx-name {
+    min-width: 0;
+    padding-block: 9px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+}
+.filesx-name:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+.filesx-place {
+    flex: 1 1 0;
+    min-width: 72px;
+    overflow: hidden;
+    padding-block: 10px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-align: end;
+    font-size: 13px;
+    text-decoration: none;
+    color: var(--filesx-quiet, var(--muted-foreground));
+}
+.filesx-place:hover {
+    color: var(--foreground);
+}
+.filesx-lines {
+    margin-bottom: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    text-align: start;
+}
+.filesx-line {
+    display: flex;
+    gap: 12px;
+    padding: 7px 12px 7px 0;
+    font-size: 13px;
+    line-height: 1.45;
+    text-decoration: none;
+    color: inherit;
+    transition: background-color 120ms ease-out;
+}
+.filesx-line:hover {
+    background: color-mix(in oklab, var(--foreground) 8%, transparent);
+}
+.filesx-line code {
+    min-width: 0;
+    font-family: var(--font-mono);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+.filesx-number {
+    flex-shrink: 0;
+    width: 52px;
+    text-align: end;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: inherit;
+    font-variant-numeric: tabular-nums;
+    color: var(--filesx-quiet, var(--muted-foreground));
+    user-select: none;
+}
+.filesx-line mark {
+    border-radius: 3px;
+    background: color-mix(in srgb, var(--primary) 32%, transparent);
+    color: inherit;
+}
+@media (pointer: coarse), (max-width: 767px) {
+    .filesx-line {
+        min-height: 40px;
+        padding-block: 10px;
+    }
+    .filesx-page button:not([role='checkbox']),
+    .filesx-form button:not([role='checkbox']) {
+        min-height: 40px;
+    }
+}
+
+/* Sizes */
+.filesx-steps {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 8px;
+    min-width: 0;
+    color: var(--filesx-quiet, var(--muted-foreground));
+}
+.filesx-steps a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+}
+.filesx-steps a:hover,
+.filesx-steps a[aria-current] {
+    color: var(--foreground);
+}
+.filesx-steps a[aria-current] {
+    font-weight: 600;
+}
+.filesx-sizes {
+    display: grid;
+    gap: 16px;
+    align-items: start;
+    transition: opacity 140ms ease-out;
+}
+.filesx-sizes[data-old] {
+    opacity: 0.55;
+}
+@media (min-width: 1024px) {
+    .filesx-sizes {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    }
+}
+.filesx-tree header {
+    padding-bottom: 10px;
+}
+.filesx-entry,
+.filesx-big {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-inline: -8px;
+    padding: 8px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: inherit;
+    transition: background-color 120ms ease-out;
+}
+a.filesx-entry:hover,
+.filesx-big:hover {
+    background: color-mix(in oklab, var(--foreground) 8%, transparent);
+}
+.filesx-entry-name {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.filesx-entry[data-folder] .filesx-entry-name {
+    font-weight: 600;
+}
+.filesx-percent {
+    display: inline-block;
+    min-width: 46px;
+    text-align: end;
+    color: var(--filesx-quiet, var(--muted-foreground));
+}
+.filesx-bar {
+    display: block;
+    height: 6px;
+    margin-top: 6px;
+    overflow: hidden;
+    border-radius: 3px;
+    background: var(--background);
+}
+.filesx-bar span {
+    display: block;
+    height: 100%;
+    border-radius: 3px;
+    background: var(--primary);
+    transform-origin: left;
+}
+[dir='rtl'] .filesx-bar span {
+    transform-origin: right;
+}
+.filesx-biggest ol {
+    margin-top: 6px;
+    max-height: 560px;
+    overflow-y: auto;
+}
+.filesx-big {
+    margin-inline: 0;
+    min-height: 48px;
+    font-size: 14px;
+}
+.filesx-big-name,
+.filesx-big-place {
+    display: block;
+    overflow-wrap: anywhere;
+}
+.filesx-big-place {
+    font-size: 13px;
+    color: var(--filesx-quiet, var(--muted-foreground));
+}
+
+/* A password or key that is not shown until somebody asks. */
+.filesx-veil {
+    padding-inline: 5px;
+    border: 1px dashed color-mix(in oklab, var(--foreground) 45%, transparent);
+    border-radius: 4px;
+    font-family: var(--font-sans, inherit);
+    font-size: 0.92em;
+}
+.filesx-line-row {
+    display: flex;
+    align-items: flex-start;
+}
+.filesx-line-row > .filesx-line {
+    flex: 1;
+    min-width: 0;
+}
+.filesx-show {
+    flex-shrink: 0;
+    min-height: 32px;
+    margin-inline-start: auto;
+    padding-inline: 10px;
+    font-size: 13px;
+    color: var(--foreground);
+    text-decoration: underline;
+    text-decoration-color: var(--border);
+    text-underline-offset: 4px;
+    cursor: pointer;
+    transition: text-decoration-color 140ms ease-out, opacity 140ms ease-out;
+}
+.filesx-show:hover {
+    text-decoration-color: currentColor;
+}
+.filesx-show:active {
+    opacity: 0.7;
+}
+.filesx-cell .filesx-show {
+    min-height: 0;
+}
+.filesx-plain-text .filesx-show {
+    min-height: 0;
+    font-family: var(--font-sans, inherit);
+}
+@media (pointer: coarse), (max-width: 767px) {
+    .filesx-show,
+    .filesx-cell .filesx-show,
+    .filesx-plain-text .filesx-show {
+        min-width: 40px;
+        min-height: 40px;
+    }
+}
+
+/* From an address */
+.filesx-loads,
+.filesx-versioned {
+    padding-block: 4px;
+}
+.filesx-load {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 56px;
+}
+.filesx-load + .filesx-load {
+    border-top: 1px solid var(--border);
+}
+.filesx-load[data-state='running'] .filesx-dot {
+    background: var(--primary);
+}
+.filesx-load[data-state='done'] .filesx-dot {
+    background: var(--success);
+}
+.filesx-load[data-state='failed'] .filesx-dot {
+    background: var(--destructive);
+}
+
+/* Earlier versions */
+.filesx-history {
+    display: grid;
+    gap: 16px;
+    align-items: start;
+}
+@media (min-width: 1024px) {
+    .filesx-history {
+        grid-template-columns: 260px minmax(0, 1fr);
+    }
+}
+.filesx-picks {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 70vh;
+    overflow-y: auto;
+}
+@media (max-width: 1023px) {
+    .filesx-history .filesx-picks {
+        max-height: 236px;
+    }
+}
+.filesx-compare-acts {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+}
+.filesx-pick {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--card);
+    text-align: start;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    transition: border-color 140ms ease-out, transform 140ms ease-out;
+}
+.filesx-pick:hover {
+    border-color: var(--muted-foreground);
+}
+.filesx-pick:active {
+    transform: scale(0.99);
+}
+.filesx-pick[aria-pressed='true'] {
+    border-color: var(--primary);
+    box-shadow: inset 0 0 0 1px var(--primary);
+}
+.filesx-compare-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 16px;
+}
+@media (max-width: 767px) {
+    .filesx-compare-head > *,
+    .filesx-compare-acts > * {
+        flex: 1 1 100%;
+    }
+}
+.filesx-columns {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--background);
+    color: var(--foreground);
+    text-align: start;
+}
+.filesx-titles,
+.filesx-pair {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.filesx-titles {
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    font-weight: 600;
+}
+.filesx-titles > * {
+    padding: 8px 12px;
+}
+.filesx-cell {
+    display: flex;
+    min-width: 0;
+    padding-block: 1px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+.filesx-cell + .filesx-cell {
+    border-inline-start: 1px solid var(--border);
+}
+.filesx-cell .filesx-number {
+    width: 44px;
+}
+.filesx-cell code {
+    min-width: 0;
+    padding-inline-end: 8px;
+    font-family: var(--font-mono);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+.filesx-sign {
+    flex-shrink: 0;
+    width: 20px;
+    text-align: center;
+    font-family: var(--font-mono);
+    user-select: none;
+}
+.filesx-cell[data-kind='gone'] {
+    background: color-mix(in srgb, var(--destructive) 20%, transparent);
+}
+.filesx-cell[data-kind='new'] {
+    background: color-mix(in srgb, var(--success) 20%, transparent);
+}
+.filesx-cell:is([data-kind='gone'], [data-kind='new']) .filesx-number {
+    color: var(--foreground);
+}
+.filesx-folded {
+    display: block;
+    width: 100%;
+    min-height: 40px;
+    border-block: 1px solid var(--border);
+    font-size: 13px;
+    text-align: center;
+    color: var(--filesx-quiet, var(--muted-foreground));
+    cursor: pointer;
+    transition: color 140ms ease-out;
+}
+.filesx-folded:hover {
+    color: var(--foreground);
+}
+@media (max-width: 767px) {
+    .filesx-titles,
+    .filesx-pair {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .filesx-titles > * + *::before {
+        content: '+ ';
+    }
+    .filesx-titles > :first-child::before {
+        content: '- ';
+    }
+    .filesx-cell + .filesx-cell {
+        border-inline-start: 0;
+    }
+    .filesx-pair[data-same] .filesx-cell + .filesx-cell,
+    .filesx-cell[data-kind='none'] {
+        display: none;
+    }
+}
+.filesx-plain-text {
+    max-height: min(60vh, 520px);
+    overflow: auto;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: start;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* In the file manager */
+.filesx-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    margin-bottom: 16px;
+}
+.filesx-waiting {
+    min-height: 40px;
+}
+.filesx-find {
+    position: relative;
+    flex: 1 1 260px;
+    min-width: 0;
+}
+.filesx-find-sign {
+    position: absolute;
+    inset-block-start: 12px;
+    inset-inline-start: 12px;
+    width: 16px;
+    height: 16px;
+    color: var(--filesx-quiet, var(--muted-foreground));
+    pointer-events: none;
+}
+.filesx-find-text {
+    width: 100%;
+    height: 40px;
+    padding-inline: 38px 12px;
+    border: 1px solid var(--input-border, var(--border));
+    border-radius: 8px;
+    background: var(--input, var(--card));
+    color: var(--foreground);
+    font-size: 14px;
+    transition: border-color 140ms ease-out;
+}
+.filesx-find-text::placeholder {
+    color: var(--filesx-quiet, var(--muted-foreground));
+    opacity: 1;
+}
+.filesx-find-menu {
+    position: absolute;
+    z-index: 40;
+    inset-inline: 0;
+    top: calc(100% + 4px);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--popover);
+    color: var(--popover-foreground);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.28);
+    animation: filesx-rise 140ms ease-out;
+}
+.filesx-find-menu ul {
+    max-height: 360px;
+    overflow-y: auto;
+    padding: 4px;
+}
+.filesx-find-menu li {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 6px 12px;
+    border-radius: 7px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+}
+.filesx-find-menu li[aria-selected='true'] {
+    background: color-mix(in oklab, var(--foreground) 8%, transparent);
+    box-shadow: inset 0 0 0 1px var(--primary);
+}
+.filesx-find-all:not(:first-child) {
+    margin-top: 4px;
+}
+.filesx-find-rest {
+    padding: 8px 16px 10px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    color: var(--filesx-quiet, var(--muted-foreground));
+}
+.filesx-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 18px;
+}
+.filesx-tool {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 40px;
+    font-size: 14px;
+    text-decoration: none;
+    color: var(--filesx-quiet, var(--muted-foreground));
+    cursor: pointer;
+    transition: color 140ms ease-out, transform 140ms ease-out;
+}
+.filesx-tool svg {
+    width: 16px;
+    height: 16px;
+    transition: transform 160ms ease-out;
+}
+.filesx-tool:hover {
+    color: var(--foreground);
+}
+.filesx-tool:active {
+    transform: scale(0.97);
+}
+.filesx-star[aria-pressed='true'] {
+    color: var(--foreground);
+}
+.filesx-star[aria-pressed='true'] svg {
+    fill: var(--primary);
+    stroke: var(--primary);
+    transform: scale(1.1);
+}
+.filesx-shortcuts {
+    display: flex;
+    flex: 1 0 100%;
+    flex-wrap: wrap;
+    gap: 0 28px;
+}
+.filesx-shortcuts nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 14px;
+    min-width: 0;
+}
+.filesx-label {
+    font-size: 13px;
+    color: var(--filesx-quiet, var(--muted-foreground));
+}
+.filesx-shortcut {
+    display: inline-flex;
+    align-items: center;
+    max-width: 220px;
+    min-height: 40px;
+    font-size: 14px;
+    text-decoration: none;
+    color: var(--foreground);
+}
+.filesx-shortcut bdi {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.filesx-shortcut:hover,
+.filesx-shortcut[aria-current] {
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-underline-offset: 5px;
+}
+
+/* Dialogs */
+.filesx-preview-names {
+    max-height: min(36vh, 300px);
+    overflow: auto;
+    padding: 4px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 13px;
+    text-align: start;
+}
+.filesx-preview-names li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2px 16px;
+    padding-block: 7px;
+    overflow-wrap: anywhere;
+}
+.filesx-preview-names li + li {
+    border-top: 1px solid var(--border);
+}
+.filesx-preview-names li > :first-child,
+.filesx-preview-names li[data-same] {
+    color: var(--filesx-quiet, var(--muted-foreground));
+}
+.filesx-preview-names .filesx-wrong {
+    grid-column: 2;
+}
+.filesx-wrong {
+    font-size: 13px;
+    color: var(--filesx-bad, var(--destructive));
+}
+.filesx-templates {
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+.filesx-templates .filesx-pick {
+    width: auto;
+}
+.filesx-templating .filesx-plain-text {
+    max-height: 220px;
+}
+.filesx-preview img {
+    display: block;
+    max-width: 100%;
+    max-height: 60vh;
+    margin-inline: auto;
+    border-radius: 6px;
+}
+/* Small pictures of games are drawn in squares and should stay sharp. */
+.filesx-preview img[data-small] {
+    width: 192px;
+    image-rendering: pixelated;
+}
+.filesx-preview figcaption {
+    text-align: center;
+}
+
+/* Above the editor */
+.filesx-over {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 16px;
+    min-height: 40px;
+    margin-bottom: 8px;
+}
+.filesx-mistake {
+    display: flex;
+    flex: 1 1 0;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 10px;
+    min-width: 0;
+    font-size: 14px;
+}
+.filesx-mistake .filesx-dot {
+    background: var(--warning);
+}
+.filesx-mistake > span:not(.filesx-dot) {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.filesx-page a:focus-visible,
+.filesx-page button:focus-visible,
+.filesx-toolbar a:focus-visible,
+.filesx-toolbar button:focus-visible,
+.filesx-find-text:focus-visible,
+.filesx-over a:focus-visible,
+.filesx-over button:focus-visible,
+.filesx-pick:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: -2px;
+}
+.filesx-rise {
+    animation: filesx-rise 180ms ease-out;
+}
+@keyframes filesx-rise {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .filesx-tab,
+    .filesx-tab::after,
+    .filesx-quiet,
+    .filesx-plain,
+    .filesx-show,
+    .filesx-line,
+    .filesx-sizes,
+    .filesx-entry,
+    .filesx-big,
+    .filesx-pick,
+    .filesx-folded,
+    .filesx-find-text,
+    .filesx-find-menu,
+    .filesx-tool,
+    .filesx-tool svg,
+    .filesx-rise {
+        animation: none !important;
+        transition: none !important;
+    }
+}
