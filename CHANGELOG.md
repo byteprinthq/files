@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+- Every page of the panel starts faster: the addresses of Files are only read when somebody asks for them
+
 ## 1.0.0
 
 - With Plans: parts, size of a fetched file and days of versions per egg

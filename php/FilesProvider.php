@@ -24,7 +24,10 @@ final class FilesProvider extends ExtensionProvider
         $this->registerSettings(new ExtensionSettingsDefinition($this->settings(), Rules::form()));
         $say = fn (string $key): string => (string) trans("ext-files::settings.$key");
         $this->registerPermissions($say('rights'), array_combine(Rules::RIGHTS, array_map(fn (string $right): string => $say("right_$right"), Rules::RIGHTS)));
-        $this->registerApiRoutes();
+        // Only for our own addresses: routes nobody asks for make every page of the panel slower.
+        if (OwnRoutes::needed($this->id())) {
+            $this->registerApiRoutes();
+        }
         $this->registerCommands([CleanCommand::class]);
         $this->registerSchedule(fn (Schedule $schedule) => $schedule->command('files:clean')->hourly()->withoutOverlapping(30)->runInBackground());
 
