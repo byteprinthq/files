@@ -1,8 +1,9 @@
+import { fileURLToPath } from 'node:url';
 // node tests/units.ts
 import assert from 'node:assert/strict';
 import { checkJson, checkProperties } from '../src/check.ts';
 import { readFileSync } from 'node:fs';
-import { fill, parse } from '../src/texts.ts';
+import { read } from '../scripts/lang.mjs';
 import { compare, fold, linesOf, pairs } from '../src/diff.ts';
 import { clean, isPackedText, isText, pictureKind } from '../src/paths.ts';
 import { plan, split, type Way } from '../src/names.ts';
@@ -112,7 +113,7 @@ assert.equal(pictureKind('x/Icon.PNG'), 'image/png');
 console.log('fine');
 
 // The English words that come with the page, for the case that none can be loaded.
-const words = parse(readFileSync(new URL('../resources/lang/en/ui.php', import.meta.url), 'utf8'));
+const words = read('en', 'ui', fileURLToPath(new URL('../resources/lang', import.meta.url))) as Record<string, string>;
 assert.equal(words.title, 'File tools');
-assert.equal(fill(words, 'line', { line: 3 }), 'Line 3:');
+assert.equal(words.line, 'Line {{line}}:');
 assert.equal(Object.keys(words).length, [...readFileSync(new URL('../resources/lang/en/ui.php', import.meta.url), 'utf8').matchAll(/^ {4}'/gm)].length);

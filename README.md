@@ -8,9 +8,9 @@ Made by [Zrzur](https://zrzur.com), part of [Byteprint](https://github.com/bytep
 
 ## What you get
 
-- **Search** over all files of a server: names, text or both, in one folder, only some kinds of files, whole words, capital letters, regular expressions.
+- **Search** over all files of a server: names, text or both, in one folder, only some kinds of files, whole words, capital letters, regular expressions. Searching in text needs the extension Node; without it, names are searched.
   Hits appear as they are found, grouped by file with the line around them. One press opens the file in the editor at that line.
-- **What takes the space**: every folder with all that is in it, the largest first, with bars, and the 50 largest files below any folder.
+- **What takes the space**: every folder with all that is in it, the largest first, with bars, and the 50 largest files below any folder. Needs the extension Node.
 - **Files from an address**: paste an https link, see name and size first, choose the folder, watch it load. The node loads the file, not your computer.
 - **Earlier versions**: when a text file is saved in the panel, the one before is kept. Compare the two line by line, bring one back, or remove it.
 - In the file manager: a field that finds among everything in the folder (the panel shows 250 entries), favourite folders, files opened last, new files
@@ -195,7 +195,7 @@ Nothing else leaves, and nothing goes to us.
     byp remove files
 
 Removing the extension touches no file of a server. Favourites and earlier versions stay in the panel's database, as with every extension of the panel.
-`DROP TABLE filesx_versions, filesx_favourites;` and `DELETE FROM migrations WHERE migration LIKE '%create_filesx_tables';` remove them.
+`DROP TABLE filesx_versions, filesx_favourites;` and `DELETE FROM migrations WHERE migration LIKE '%filesx%';` remove them.
 
 ## Build it yourself
 

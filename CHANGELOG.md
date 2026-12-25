@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.2
+
+- The README says which parts need the extension Node. The lines in it that delete the tables by hand also forget the second migration, so that a new install gets its column back
+- On a phone the tabs stay in one row and scroll sideways, instead of wrapping to two; the open one is brought into sight
+- Pages stand sooner: the words are part of the page and no longer asked for at the panel
+
 ## 1.0.1
 
 - Every page of the panel starts faster: the addresses of Files are only read when somebody asks for them

@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { Alert, Button, Card, PageHeading, ServerContentBlock, Spinner, useCurrentServerRequired, usePanelLocation } from '@pterodactyl/sdk';
 import { toTool, useAbout, why, type Tab } from './api';
 import { Go } from './Go';
@@ -23,6 +24,11 @@ export default function Page() {
     const closed = wanted !== undefined && !open.includes(wanted);
     const tab = closed ? undefined : (wanted ?? open[0]);
     const folder = clean(word('folder'));
+    // On a phone the tabs scroll sideways: the open one is brought into sight.
+    const row = useRef<HTMLElement>(null);
+    useEffect(() => {
+        row.current?.querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }, [tab, ready, isPending]);
 
     // Without its words the page would show their names.
     if (!ready)
@@ -52,7 +58,7 @@ export default function Page() {
             ) : (
                 <div className='filesx-page'>
                     {(closed || open.length > 1) && (
-                        <nav className='filesx-tabs' aria-label={t('title')}>
+                        <nav ref={row} className='filesx-tabs' aria-label={t('title')}>
                             {open.map((one) => (
                                 <Go key={one} destination={toTool(identifier, one, folder && one !== 'versions' ? { folder } : {})} className='filesx-tab' aria-current={one === tab ? 'page' : undefined}>
                                     {t(`tab_${one}`)}

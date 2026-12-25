@@ -102,14 +102,21 @@
 }
 
 /* The parts of the page. What is open has an edge in the accent colour. */
+/* One row: on a phone the tabs scroll sideways instead of wrapping. */
 .filesx-tabs {
     display: flex;
-    flex-wrap: wrap;
+    overflow-x: auto;
+    scrollbar-width: none;
     gap: 0 4px;
     border-bottom: 1px solid var(--border);
 }
+.filesx-tab:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: -2px;
+}
 .filesx-tab {
     position: relative;
+    flex: none;
     display: inline-flex;
     align-items: center;
     min-height: 44px;
