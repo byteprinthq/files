@@ -144,7 +144,7 @@ try {
     $is('reader preview', 403, $ask($reader, 'POST', "$t/preview", ['file' => 'config/game.yml']));
     $is('reader check', 403, $ask($reader, 'POST', "$t/check", 'a: 1'));
     $is('about', 200, $ask($plain, 'GET', $t));
-    $is('parts of plain', ['search' => false, 'space' => false, 'pull' => false, 'versions' => false, 'helps' => true, 'preview' => true, 'check' => true], $json('parts'));
+    $is('parts of plain', ['search' => false, 'space' => false, 'pull' => false, 'versions' => false, 'helps' => true, 'desk' => true, 'open' => true, 'tail' => true, 'large' => true, 'share' => false, 'preview' => true, 'check' => true], $json('parts'));
     $is('version still there', 1, $kept());
 
     // Search.
@@ -211,7 +211,7 @@ try {
     // Space.
     // The egg hides something: a program that cannot leave it out is not asked at all.
     $is('space with hidden files', 200, $ask($full, 'POST', "$t/space"));
-    $can = Node\Program::of($server)->whyNot('sizes_hidden') === null;
+    $can = class_exists(Node\Program::class) && Node\Program::of($server)->whyNot('sizes_hidden') === null;
     $is('no sums that tell of them', $can, $json('ready'));
     $can || $is('nothing else said', ['ready', 'message'], array_keys(json_decode($content, true)));
     if ($can) {

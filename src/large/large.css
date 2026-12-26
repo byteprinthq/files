@@ -1,0 +1,48 @@
+/* Uploads in pieces and links to files: lists inside a dialog. */
+.filesx-sendings {
+    display: grid;
+    margin-top: 8px;
+    border-top: 1px solid var(--border);
+}
+.filesx-sendings > li {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+}
+.filesx-sendings p {
+    font-size: 14px;
+    line-height: 1.5;
+}
+.filesx-sendings .filesx-sending-name {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+.filesx-sendings .filesx-acts {
+    margin-top: 10px;
+}
+.filesx-share-one {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+}
+.filesx-share-one > div {
+    flex: 1 1 220px;
+    min-width: 0;
+}
+.filesx-share-one button {
+    min-height: 40px;
+}
+.filesx-share-how {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+}
+.filesx-share-made {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+.filesx-share-made input {
+    flex: 1 1 220px;
+    min-width: 0;
+}

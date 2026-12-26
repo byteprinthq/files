@@ -10,14 +10,24 @@
                 "space",
                 "pull",
                 "versions",
-                "helps"
+                "helps",
+                "desk",
+                "open",
+                "tail",
+                "large",
+                "share"
             ],
             "default": [
                 "search",
                 "space",
                 "pull",
                 "versions",
-                "helps"
+                "helps",
+                "desk",
+                "open",
+                "tail",
+                "large",
+                "share"
             ]
         },
         "pull_size": {

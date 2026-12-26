@@ -28,6 +28,7 @@ final class HelpsController
 
         return new JsonResponse([
             'parts' => $parts,
+            'edit' => (int) config('pterodactyl.files.max_edit_size'),
             'search' => ['whole' => $program !== null, 'message' => $why, 'folders' => Rules::number('search_folders')],
             'favourites' => $parts['helps'] ? $this->favourites($request, $server) : [],
             'templates' => $parts['helps'] && $request->user()->can('file.create', $server) ? Templates::read((string) Rules::get('templates')) : [],

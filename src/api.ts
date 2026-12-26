@@ -3,7 +3,9 @@ import { useQuery } from '@tanstack/react-query';
 
 export type Tab = 'search' | 'space' | 'pull' | 'versions';
 export interface About {
-    parts: Record<Tab | 'helps' | 'preview' | 'check', boolean>;
+    parts: Record<Tab | 'helps' | 'preview' | 'check' | 'desk' | 'open' | 'tail' | 'large' | 'share', boolean>;
+    /** The largest text the panel's editor opens, in bytes. */
+    edit: number;
     /** `whole`: the program on the node answers, so text can be searched, too. */
     search: { whole: boolean; message: string | null; folders: number };
     favourites: string[];

@@ -2,6 +2,9 @@
 @import 'tailwindcss/theme.css' layer(theme) prefix(filesx);
 @import 'tailwindcss/utilities.css' layer(utilities) prefix(filesx);
 @import '@pterodactyl/sdk/theme.css';
+@import './desk/desk.css';
+@import './views/views.css';
+@import './large/large.css';
 @source './**/*.{ts,tsx}';
 
 /* The quiet colour of the panel is too weak on its cards for small text. */
@@ -291,7 +294,9 @@
         padding-block: 10px;
     }
     .filesx-page button:not([role='checkbox']),
-    .filesx-form button:not([role='checkbox']) {
+    .filesx-form button:not([role='checkbox']),
+    .filesx-view button,
+    .filesx-csv button {
         min-height: 40px;
     }
 }

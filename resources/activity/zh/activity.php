@@ -7,5 +7,8 @@ return [
         'forget' => '移除了 :file 于 :date 的历史版本',
         'clear' => '删除了 :file 的所有历史版本',
         'clear-all' => '删除了所有文件的历史版本',
+        'share' => '分享了 :file 的链接，可下载 :count 次，有效至 :date',
+        'unshare' => '终止了 :file 的链接',
+        'shared' => '有人通过链接下载了 :file',
     ],
 ];

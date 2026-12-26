@@ -13,4 +13,5 @@ return [
     'version_days' => 'Jours de conservation d’une version',
     'version_days_help' => '0 : seul le réglage du panel compte. Un changement vaut pour les nouvelles versions ; les anciennes gardent leur durée.',
     'closing.stays' => 'Les versions gardées restent jusqu’à leur échéance et reviennent avec les outils de fichiers. L’enregistrement n’en crée plus.',
+    'parts.desk' => 'Dossiers à côté de la liste et fichiers ouverts',
 ];

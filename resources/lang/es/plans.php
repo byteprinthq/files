@@ -13,4 +13,5 @@ return [
     'version_days' => 'Días que se conserva una versión',
     'version_days_help' => '0: solo cuenta el ajuste del panel. Un cambio vale para las versiones nuevas; las guardadas mantienen su plazo.',
     'closing.stays' => 'Las versiones guardadas siguen hasta que vence su plazo y vuelven con las herramientas. Guardar ya no crea nuevas.',
+    'parts.desk' => 'Carpetas junto a la lista y archivos abiertos',
 ];

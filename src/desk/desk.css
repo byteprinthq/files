@@ -1,0 +1,454 @@
+/* The desk: folders, open files, two places. Without room for them the page is the panel's own. */
+.filesx-desk {
+    --filesx-quiet: color-mix(in oklab, var(--muted-foreground) 25%, var(--foreground));
+    --filesx-bad: color-mix(in oklab, var(--destructive) 60%, var(--foreground));
+}
+.filesx-desk-main,
+.filesx-main {
+    min-width: 0;
+}
+.filesx-desk[data-on] {
+    max-width: max(var(--layout-content-width), 100rem);
+    margin-inline: max(var(--layout-gutter), (100% - max(var(--layout-content-width), 100rem)) / 2);
+    padding-top: var(--layout-page-spacing);
+}
+.filesx-desk[data-on] .filesx-main {
+    --layout-page-spacing: 0px;
+    --layout-content-width: 100%;
+    --layout-gutter: 0px;
+}
+.filesx-branches {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    height: 320px;
+    margin-bottom: 16px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--card);
+    color: var(--card-foreground);
+}
+@media (min-width: 900px) {
+    .filesx-desk[data-tree] {
+        display: grid;
+        grid-template-columns: minmax(200px, 264px) minmax(0, 1fr);
+        gap: 0 20px;
+        align-items: start;
+    }
+    .filesx-branches {
+        position: sticky;
+        top: 16px;
+        height: calc(100dvh - 12rem);
+        min-height: 320px;
+    }
+}
+.filesx-branches > header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-inline: 14px 4px;
+    border-bottom: 1px solid var(--border);
+}
+.filesx-branches-root {
+    min-height: 44px;
+    flex: 1;
+    text-align: start;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: normal;
+    cursor: pointer;
+}
+.filesx-branches [data-turning] {
+    animation: filesx-turn 900ms linear infinite;
+}
+@keyframes filesx-turn {
+    to {
+        rotate: 360deg;
+    }
+}
+.filesx-branches-wrong {
+    padding: 14px;
+    font-size: 14px;
+}
+.filesx-branches-wrong button {
+    margin-top: 10px;
+}
+.filesx-branches-list {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    margin: 4px;
+    border-radius: 7px;
+    contain: strict;
+}
+.filesx-branch {
+    position: absolute;
+    inset-inline: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding-inline-end: 8px;
+    border-radius: 6px;
+    font-size: 13px;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 120ms ease-out;
+}
+.filesx-branch:hover {
+    background: color-mix(in oklab, var(--foreground) 7%, transparent);
+}
+.filesx-branch[aria-selected='true'] {
+    box-shadow: inset 2px 0 0 var(--primary);
+    background: color-mix(in oklab, var(--primary) 14%, transparent);
+    font-weight: 600;
+}
+[dir='rtl'] .filesx-branch[aria-selected='true'] {
+    box-shadow: inset -2px 0 0 var(--primary);
+}
+.filesx-branch bdi {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.filesx-branch-turn {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 28px;
+    color: var(--filesx-quiet);
+}
+.filesx-branch-turn svg {
+    width: 14px;
+    height: 14px;
+    transition: rotate 140ms ease-out;
+}
+[dir='rtl'] .filesx-branch-turn svg {
+    scale: -1 1;
+}
+.filesx-branch-turn svg[data-open] {
+    rotate: 90deg;
+}
+[dir='rtl'] .filesx-branch-turn svg[data-open] {
+    rotate: -90deg;
+}
+.filesx-branch-sign {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    color: var(--filesx-quiet);
+}
+.filesx-branch[data-folder] .filesx-branch-sign {
+    color: var(--foreground);
+}
+.filesx-branch-wait {
+    flex: none;
+    width: 14px;
+    height: 2px;
+    border-radius: 1px;
+    background: var(--primary);
+    animation: filesx-wait 700ms ease-in-out infinite alternate;
+}
+@keyframes filesx-wait {
+    from {
+        opacity: 0.25;
+        transform: scaleX(0.4);
+    }
+}
+.filesx-unsaved {
+    background: var(--warning);
+}
+
+.filesx-open {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+}
+.filesx-open .filesx-plain[aria-pressed='true'] {
+    color: var(--foreground);
+}
+.filesx-open-row {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+.filesx-open-file {
+    position: relative;
+    display: flex;
+    flex: none;
+    align-items: center;
+    max-width: 240px;
+    font-size: 14px;
+    color: var(--filesx-quiet);
+    transition: color 140ms ease-out;
+}
+.filesx-open-file:hover,
+.filesx-open-file[data-here] {
+    color: var(--foreground);
+}
+.filesx-open-file::after {
+    content: '';
+    position: absolute;
+    inset-inline: 8px;
+    bottom: 0;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--primary);
+    opacity: 0;
+    transform: scaleX(0.4);
+    transition: opacity 160ms ease-out, transform 160ms ease-out;
+}
+.filesx-open-file[data-here]::after {
+    opacity: 1;
+    transform: none;
+}
+.filesx-open-file > button {
+    text-transform: none;
+    letter-spacing: normal;
+    cursor: pointer;
+}
+.filesx-open-file > button:first-child {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    min-height: 44px;
+    padding-inline-start: 12px;
+}
+.filesx-open-file bdi {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.filesx-open-place {
+    font-size: 12px;
+    color: var(--filesx-quiet);
+}
+.filesx-open-close {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    min-height: 44px;
+    transition: transform 140ms ease-out;
+}
+.filesx-open-close svg {
+    width: 14px;
+    height: 14px;
+}
+.filesx-open-close:active {
+    transform: scale(0.88);
+}
+
+.filesx-desk[data-two] .filesx-places {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+.filesx-beside {
+    min-width: 0;
+}
+.filesx-beside > header {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    margin-bottom: 8px;
+}
+.filesx-beside > header bdi {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-align: start;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 600;
+}
+.filesx-beside > footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 16px;
+}
+.filesx-beside-wrong {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+.filesx-changed {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 14px;
+    margin-bottom: 12px;
+    padding: 6px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--card);
+    font-size: 14px;
+}
+.filesx-changed p {
+    flex: 1 1 240px;
+}
+.filesx-changed .filesx-dot {
+    background: var(--warning);
+}
+.filesx-instead {
+    display: flex;
+    justify-content: center;
+}
+
+.filesx-plain-editor {
+    display: grid;
+    grid-template-columns: calc(var(--filesx-digits) + 24px) minmax(0, 1fr);
+    height: calc(100dvh - 20rem);
+    min-height: 320px;
+    overflow: hidden;
+    border-radius: 8px;
+    background: var(--editor-background);
+    color: var(--editor-foreground);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 20px;
+    tab-size: 4;
+}
+.filesx-plain-numbers {
+    overflow: hidden;
+    padding: 12px 12px 0 0;
+    border-inline-end: 1px solid var(--editor-border);
+    color: var(--editor-muted);
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+    user-select: none;
+}
+.filesx-plain-numbers span {
+    display: block;
+    height: 20px;
+}
+.filesx-plain-body {
+    position: relative;
+    overflow: hidden;
+}
+.filesx-plain-body pre {
+    position: absolute;
+    inset: 12px auto auto 0;
+    margin: 0;
+    padding-inline: 12px;
+    font: inherit;
+    white-space: pre;
+    pointer-events: none;
+}
+.filesx-plain-body pre > div {
+    height: 20px;
+}
+.filesx-plain-body textarea {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 12px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: transparent;
+    caret-color: var(--editor-caret);
+    font: inherit;
+    white-space: pre;
+    overflow: auto;
+    resize: none;
+}
+.filesx-plain-body textarea::selection {
+    background: var(--editor-selection);
+}
+.filesx-plain-editor:focus-within {
+    outline: 2px solid var(--ring);
+}
+.filesx-plain-body textarea:focus {
+    outline: none;
+    box-shadow: none;
+}
+.filesx-plain-body [data-kind='remark'] {
+    color: var(--editor-muted);
+}
+.filesx-plain-body [data-kind='name'] {
+    color: var(--editor-syntax-definition);
+}
+.filesx-plain-body [data-kind='text'] {
+    color: var(--editor-syntax-string);
+}
+.filesx-plain-body [data-kind='number'] {
+    color: var(--editor-syntax-type);
+}
+.filesx-plain-body [data-kind='word'] {
+    color: var(--editor-syntax-keyword);
+}
+
+.filesx-go ul {
+    max-height: min(52dvh, 420px);
+    margin-block: 10px 4px;
+    overflow-y: auto;
+}
+.filesx-go li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 40px;
+    padding-inline: 12px;
+    border-radius: 7px;
+    font-size: 14px;
+    cursor: pointer;
+}
+.filesx-go li svg {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    color: var(--filesx-quiet, var(--muted-foreground));
+}
+.filesx-go li[aria-selected='true'] {
+    background: color-mix(in oklab, var(--foreground) 9%, transparent);
+}
+.filesx-go li > :nth-child(2) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.filesx-go-place {
+    flex: 1 1 0;
+    min-width: 40px;
+    overflow: hidden;
+    text-align: end;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 12px;
+    color: var(--filesx-quiet, var(--muted-foreground));
+}
+.filesx-branch:focus-visible,
+.filesx-branches button:focus-visible,
+.filesx-open button:focus-visible,
+.filesx-changed button:focus-visible,
+.filesx-beside button:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: -2px;
+}
+@media (prefers-reduced-motion: reduce) {
+    .filesx-branches [data-turning],
+    .filesx-branch-wait,
+    .filesx-branch,
+    .filesx-branch-turn svg,
+    .filesx-open-file,
+    .filesx-open-file::after,
+    .filesx-open-close {
+        animation: none !important;
+        transition: none !important;
+    }
+}

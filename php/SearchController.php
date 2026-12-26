@@ -8,9 +8,7 @@ use Generator;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Node\Trouble;
-use Pterodactyl\Contracts\Files\ListsDirectories;
 use Pterodactyl\Facades\Activity;
-use Pterodactyl\Facades\Extensions;
 use Pterodactyl\Models\Server;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
@@ -22,7 +20,7 @@ final class SearchController
     /** The page says so when a file has this many. */
     private const int PER_FILE = 100;
 
-    public function __invoke(Request $request, Server $server, ListsDirectories $folders): StreamedResponse
+    public function __invoke(Request $request, Server $server, Folders $folders): StreamedResponse
     {
         $question = $request->validate([
             'text' => ['required', 'string', 'max:300', 'not_regex:/[\r\n\x00]/'],
@@ -47,7 +45,7 @@ final class SearchController
             Activity::event('files:search')->subject($server)->property('folder', '/'.$question['folder'])->log();
         }
         $hits = $program !== null
-            ? $program->search($question + ['per_file' => self::PER_FILE, 'except' => Extensions::isAvailable('trash') ? ['/.trash'] : []])
+            ? $program->search($question + ['per_file' => self::PER_FILE, 'except' => Hidden::ours()])
             : (new SlowSearch($folders, $server, Hidden::of($server)))->names($question, Rules::number('search_folders'));
 
         return new StreamedResponse(fn () => $this->send($hits, new Secrets($server)), headers: ['Content-Type' => 'application/x-ndjson', 'Cache-Control' => 'no-store', 'X-Accel-Buffering' => 'no']);
@@ -59,7 +57,7 @@ final class SearchController
         $say = function (array $line): void {
             echo json_encode($line, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE), "\n";
         };
-        $waiting = 0;
+        $waiting = $sent = 0;
         $last = microtime(true);
         $push = function () use (&$waiting, &$last): void {
             if (ob_get_level() > 0) {
@@ -71,8 +69,8 @@ final class SearchController
         try {
             foreach ($hits as $hit) {
                 $say($secrets->hit($hit));
-                // A packet for each hit would be slow with thousands of them.
-                if (++$waiting >= 40 || $last < microtime(true) - 0.1) {
+                // The first ones at once: the next folder may be one the node needs many seconds for. A packet for each hit would be slow with thousands.
+                if (++$waiting >= 40 || ++$sent <= 20 || $last < microtime(true) - 0.1) {
                     $push();
                     if (connection_aborted()) {
                         return;

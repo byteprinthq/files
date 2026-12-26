@@ -13,4 +13,5 @@ return [
     'version_days' => 'Days a version is kept',
     'version_days_help' => '0: only the setting of the panel counts. A change applies to versions made from then on; kept ones keep their time.',
     'closing.stays' => 'Versions that are kept stay until their time is up, and come back with File tools. Saving no longer makes new ones.',
+    'parts.desk' => 'Folders beside the list and open files',
 ];

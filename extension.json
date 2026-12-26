@@ -1,12 +1,12 @@
 {
   "id": "files",
   "name": "Files",
-  "version": "1.0.2",
+  "version": "2.0.0",
   "author": "Zrzur",
   "license": "PolyForm-Perimeter-1.0.0",
   "icon": "art/icon.png",
-  "description": "Search all files of a server, see what takes the space, fetch files from an address and get earlier versions back.",
-  "keywords": ["files", "search", "versions", "download", "disk"],
+  "description": "Folders beside the list, tabs, archives, tables, NBT and databases in the browser, large uploads that go on after a break, search and earlier versions.",
+  "keywords": ["files", "editor", "tree", "archive", "nbt", "sqlite", "csv", "upload", "search", "versions"],
   "provider": "Files\\FilesProvider",
   "autoload": { "Files\\": "php/" },
   "requires": { "panel": "^2.0", "php": "^8.4", "sdk": "^2.0" },
@@ -14,9 +14,10 @@
     "entry": "dist/client.js",
     "mode": "native",
     "prefix": "filesx",
-    "views": ["server.files.editor"],
+    "views": ["page.server.files", "page.server.files.editor", "server.files.editor"],
     "screens": [
-      { "id": "main", "area": "server", "path": "file-tools", "permission": ["file.read"], "when": { "runtime": true }, "nav": { "label": "File tools", "icon": "folder-search", "order": 41 } }
+      { "id": "main", "area": "server", "path": "file-tools", "permission": ["file.read"], "when": { "runtime": true }, "nav": { "label": "File tools", "icon": "folder-search", "order": 41 } },
+      { "id": "view", "area": "server", "path": "file-view", "permission": ["file.read-content"], "when": { "runtime": true } }
     ]
   }
 }

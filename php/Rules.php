@@ -15,9 +15,9 @@ use Pterodactyl\Services\Extensions\ExtensionSettingDefinition as Setting;
 final class Rules
 {
     /** Rights of this extension. Each one also needs the panel's own right for the same thing. */
-    public const array RIGHTS = ['search', 'space', 'pull', 'versions'];
+    public const array RIGHTS = ['search', 'space', 'pull', 'versions', 'share'];
 
-    private const array PARTS = ['search', 'space', 'pull', 'versions', 'helps'];
+    private const array PARTS = ['search', 'space', 'pull', 'versions', 'helps', 'desk', 'open', 'tail', 'large', 'share'];
 
     /** @var array<string, mixed> */
     private const array DEFAULTS = [
@@ -25,6 +25,12 @@ final class Rules
         'space_on' => true, 'space_eggs' => [],
         'pull_on' => true, 'pull_eggs' => [], 'pull_megabytes' => 2048, 'pull_hosts' => [],
         'versions_on' => true, 'versions_eggs' => [], 'versions_count' => 20, 'versions_kilobytes' => 1024, 'versions_megabytes' => 20, 'versions_days' => 30,
+        'desk_on' => true, 'desk_eggs' => [],
+        'open_on' => true, 'open_eggs' => [], 'open_megabytes' => 128,
+        'tail_on' => true, 'tail_eggs' => [], 'tail_megabytes' => 1024,
+        'large_on' => true, 'large_eggs' => [], 'large_megabytes' => 0, 'large_plain' => 1024, 'large_hours' => 48,
+        // The only part that lets somebody without an account have a file: the owner of the panel has to want it.
+        'share_on' => false, 'share_eggs' => [], 'share_days' => 30, 'share_count' => 50,
         'helps_on' => true, 'helps_eggs' => [], 'preview_on' => true, 'preview_megabytes' => 8, 'check_on' => true, 'templates' => Templates::FIRST,
     ];
 
@@ -46,6 +52,23 @@ final class Rules
         $on = fn (string $part, string $key): Setting => $make($part, $key, ['boolean'])->field('toggle');
 
         return [
+            $on('desk', 'desk_on'),
+            $eggs('desk'),
+            $on('open', 'open_on'),
+            $number('open', 'open_megabytes', 1, 1024),
+            $eggs('open'),
+            $on('tail', 'tail_on'),
+            $number('tail', 'tail_megabytes', 1, 20_000),
+            $eggs('tail'),
+            $on('large', 'large_on'),
+            $number('large', 'large_megabytes', 0, 1_000_000),
+            $number('large', 'large_plain', 0, 20_000),
+            $number('large', 'large_hours', 1, 720),
+            $eggs('large'),
+            $on('share', 'share_on'),
+            $number('share', 'share_days', 1, 365),
+            $number('share', 'share_count', 1, 1000),
+            $eggs('share'),
             $on('search', 'search_on'),
             $number('search', 'search_hits', 50, 5000),
             $number('search', 'search_seconds', 3, 45),
@@ -132,7 +155,7 @@ final class Rules
     /** @return array<string, bool> what the page may show this person */
     public static function parts(User $user, Server $server): array
     {
-        $rights = ['search' => 'file.read', 'space' => 'file.read', 'pull' => 'file.create', 'versions' => 'file.read-content', 'helps' => 'file.read'];
+        $rights = ['search' => 'file.read', 'space' => 'file.read', 'pull' => 'file.create', 'versions' => 'file.read-content', 'helps' => 'file.read', 'desk' => 'file.read', 'open' => 'file.read-content', 'tail' => 'file.read-content', 'large' => 'file.create', 'share' => 'file.read-content'];
         $parts = [];
         foreach (self::PARTS as $part) {
             $parts[$part] = self::covers($part, $server) && $user->can($rights[$part], $server) && (! in_array($part, self::RIGHTS, true) || $user->can("ext.files.$part", $server));

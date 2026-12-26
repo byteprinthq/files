@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Files;
 
 use Psr\Http\Message\ResponseInterface;
-use Pterodactyl\Contracts\Files\ListsDirectories;
 use Pterodactyl\Exceptions\Http\Connection\DaemonConnectionException;
 use Pterodactyl\Models\Server;
 use Pterodactyl\Services\Daemon\DaemonConnection;
@@ -49,6 +48,39 @@ final class NodeFile
     }
 
     /**
+     * The size of an ordinary file, null when it is none: a folder, a link, a pipe, or nothing at all. The transfer ends after the first line, so
+     * it costs the node the same for a folder with one file and for one with ten thousand. For those who ask without an account, above all.
+     *
+     * @throws DaemonConnectionException when the node does not answer
+     */
+    public static function size(Server $server, string $path): ?int
+    {
+        [$status, $size] = [null, null];
+        try {
+            DaemonConnection::forNode($server->node)->request('GET', "/api/servers/$server->uuid/files/contents", [
+                'query' => ['file' => '/'.$path],
+                'on_headers' => function (ResponseInterface $response) use (&$status, &$size): void {
+                    $status = $response->getStatusCode();
+                    // Wings says 200 for a folder, too. Only its kind tells.
+                    if ($status === 200 && ! in_array($response->getHeaderLine('X-Mime-Type'), ['', 'inode/directory'], true)) {
+                        $size = (int) $response->getHeaderLine('Content-Length');
+                    }
+                    if ($status === 200) {
+                        throw new TooBig((int) $size);
+                    }
+                },
+            ]);
+        } catch (Throwable $problem) {
+            // Wings says 400 for a pipe and 500 for what is missing and for every link.
+            if (! in_array($status, [200, 400, 404, 500], true)) {
+                throw $problem;
+            }
+        }
+
+        return $size;
+    }
+
+    /**
      * What the node knows about a file or folder, null when it is not there. Goes down from the root and never asks for
      * something that may be missing: Wings answers that with 500 and writes an error into its log.
      *
@@ -75,6 +107,6 @@ final class NodeFile
     /** @return array<string, mixed>|null */
     private static function in(Server $server, string $folder, string $name): ?array
     {
-        return array_find(app(ListsDirectories::class)->list($server, '/'.$folder), fn (array $one): bool => ($one['name'] ?? '') === $name);
+        return array_find(app(Folders::class)->list($server, '/'.$folder), fn (array $one): bool => ($one['name'] ?? '') === $name);
     }
 }

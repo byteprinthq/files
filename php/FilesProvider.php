@@ -26,10 +26,12 @@ final class FilesProvider extends ExtensionProvider
         $this->registerPermissions($say('rights'), array_combine(Rules::RIGHTS, array_map(fn (string $right): string => $say("right_$right"), Rules::RIGHTS)));
         // Only for our own addresses: routes nobody asks for make every page of the panel slower.
         if (OwnRoutes::needed($this->id())) {
+            $this->loadExtensionViews();
             $this->registerApiRoutes();
+            $this->registerWebRoutes($this->extensionPath('routes', 'guest.php'));
         }
         $this->registerCommands([CleanCommand::class]);
-        $this->registerSchedule(fn (Schedule $schedule) => $schedule->command('files:clean')->hourly()->withoutOverlapping(30)->runInBackground());
+        $this->registerSchedule(fn (Schedule $schedule) => $schedule->call(Tidy::piece(...))->hourlyAt(crc32($this->id()) % 59 + 1)->when(Tidy::waits(...))->name('files:tidy')->withoutOverlapping(5));
 
         $this->wrapAction(WritesFileContents::class, fn (WritesFileContents $inner): WritesFileContents => new KeepsVersions($inner));
         $this->wrapAction(RenamesFiles::class, fn (RenamesFiles $inner): RenamesFiles => new MovesVersions($inner));

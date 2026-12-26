@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Files;
 
-use Pterodactyl\Contracts\Files\ListsDirectories;
 use Pterodactyl\Contracts\Files\RenamesFiles;
 use Pterodactyl\Models\Server;
 use Throwable;
@@ -110,7 +109,7 @@ final readonly class MovesVersions implements RenamesFiles
         foreach (array_unique(array_merge(...$pairs)) as $path) {
             $folder = Path::parent($path);
             try {
-                $folders[$folder] ??= array_flip(array_map(fn (array $one): string => (string) ($one['name'] ?? ''), app(ListsDirectories::class)->list($server, '/'.$folder)));
+                $folders[$folder] ??= array_flip(array_map(fn (array $one): string => (string) ($one['name'] ?? ''), app(Folders::class)->list($server, '/'.$folder)));
                 $there[$path] = isset($folders[$folder][Path::name($path)]);
             } catch (Throwable) {
             }

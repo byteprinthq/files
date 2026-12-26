@@ -28,8 +28,14 @@ final readonly class Hidden
 
     public static function of(Server $server): self
     {
-        // The trash is another extension's folder with its own rights. No way around it leads through here.
-        return new self([...(array) ($server->egg->inherit_file_denylist ?? []), ...(Extensions::isAvailable('trash') ? ['/.trash'] : [])]);
+        // The trash is another extension's folder with its own rights. No way around it leads through here. Pieces of uploads are no files yet.
+        return new self([...(array) ($server->egg->inherit_file_denylist ?? []), ...self::ours()]);
+    }
+
+    /** @return list<string> */
+    public static function ours(): array
+    {
+        return ['/'.Upload::PLACE, ...(Extensions::isAvailable('trash') ? ['/.trash'] : [])];
     }
 
     /** Whether the egg hides anything at all. The trash does not count, it is no secret. */

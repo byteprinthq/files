@@ -45,6 +45,7 @@ export async function look(uuid: string, question: Question, signal: AbortSignal
     let problem: string | null = null;
     let read = 0;
     let shown = 0;
+    let later: ReturnType<typeof setTimeout> | undefined;
     const take = (all: string, whole: boolean) => {
         const until = whole ? all.length : all.lastIndexOf('\n') + 1;
         if (until <= read) return;
@@ -77,15 +78,22 @@ export async function look(uuid: string, question: Question, signal: AbortSignal
             transformResponse: (text: string) => text,
             onDownloadProgress: ({ event }) => {
                 const request = (event as ProgressEvent | undefined)?.target as XMLHttpRequest | undefined;
-                if (!request || request.status !== 200 || performance.now() - shown < 100) return;
-                shown = performance.now();
-                take(request.responseText, false);
-                say(true);
+                if (!request || request.status !== 200) return;
+                const now = () => {
+                    shown = performance.now();
+                    take(request.responseText, false);
+                    say(true);
+                };
+                clearTimeout(later);
+                // Not more than ten times a second, but the last ones are never held back until the next come.
+                if (performance.now() - shown >= 100) now();
+                else later = setTimeout(now, 100);
             },
         });
         take(data, true);
         if (!end && !problem) end = { hits: 0, files: 0, left_out: 0, early: 'time' };
     } catch (error) {
+        clearTimeout(later);
         if (signal.aborted) return;
         // The refusal arrives as text, too.
         const response = (error as { response?: { data?: unknown } }).response;
@@ -98,5 +106,6 @@ export async function look(uuid: string, question: Question, signal: AbortSignal
         }
         problem = why(error);
     }
+    clearTimeout(later);
     say(false);
 }

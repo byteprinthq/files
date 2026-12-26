@@ -1,0 +1,458 @@
+/* What a file shows that is no plain text. */
+.filesx-view,
+.filesx-view-wrong {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+}
+.filesx-view-wrong {
+    align-items: flex-start;
+    padding-block: 12px;
+}
+.filesx-view button,
+.filesx-csv button,
+.filesx-view-save button {
+    text-transform: none;
+    letter-spacing: normal;
+}
+.filesx-sheet[aria-busy='true'] {
+    min-height: 120px;
+}
+.filesx-view label {
+    text-transform: none;
+    letter-spacing: normal;
+}
+.filesx-view-way {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 4px;
+    min-width: 0;
+    font-size: 14px;
+}
+[dir='rtl'] .filesx-view-way {
+    justify-content: flex-end;
+}
+.filesx-view-name {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+.filesx-view-wait {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding-block: 48px;
+    font-size: 14px;
+}
+.filesx-view-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px 20px;
+}
+.filesx-view-head > p {
+    flex: 1 1 280px;
+    max-width: 70ch;
+}
+.filesx-view-pick {
+    flex: 0 1 300px;
+    min-width: 0;
+}
+.filesx-view-find {
+    flex: 0 1 280px;
+    min-width: 0;
+}
+.filesx-archive,
+.filesx-nbt,
+.filesx-sqlite,
+.filesx-end,
+.filesx-csv {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+    margin-bottom: 14px;
+}
+/* What stands in the file, in the order of the file. */
+.filesx-sheet input {
+    direction: ltr !important;
+    text-align: start !important;
+}
+
+.filesx-media {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+.filesx-media-box {
+    max-width: 100%;
+    max-height: 72dvh;
+    overflow: auto;
+    border-radius: 8px;
+    cursor: zoom-in;
+}
+.filesx-media[data-real] .filesx-media-box {
+    cursor: zoom-out;
+}
+.filesx-media img {
+    display: block;
+    max-width: 100%;
+    max-height: 72dvh;
+}
+.filesx-media[data-real] img {
+    max-width: none;
+    max-height: none;
+}
+.filesx-media img[data-small] {
+    width: 256px;
+    image-rendering: pixelated;
+}
+.filesx-media video {
+    max-width: 100%;
+    max-height: 72dvh;
+    border-radius: 8px;
+}
+.filesx-media audio {
+    width: min(100%, 560px);
+}
+.filesx-pdf {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+.filesx-pdf iframe {
+    width: 100%;
+    height: 78dvh;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.filesx-inside {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--card);
+    color: var(--card-foreground);
+}
+.filesx-inside li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto 190px 90px 84px;
+    align-items: center;
+    gap: 0 12px;
+    min-height: 44px;
+    padding-inline: 14px 6px;
+    font-size: 14px;
+}
+.filesx-inside li > .filesx-help {
+    margin: 0;
+    white-space: nowrap;
+}
+.filesx-inside-name + .filesx-inside-time {
+    grid-column: 3;
+}
+.filesx-inside li + li {
+    border-top: 1px solid var(--border);
+}
+.filesx-inside-name {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    min-height: 40px;
+    text-align: start;
+    cursor: pointer;
+}
+.filesx-inside-name:disabled {
+    cursor: default;
+}
+.filesx-inside-name svg {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    color: var(--filesx-quiet);
+}
+.filesx-inside-name bdi {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.filesx-inside-name:not(:disabled):hover bdi {
+    text-decoration: underline;
+}
+.filesx-inside-size {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+}
+.filesx-inside-acts {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.filesx-tags {
+    overflow-x: auto;
+    padding: 8px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--card);
+    color: var(--card-foreground);
+    font-size: 14px;
+    text-align: start;
+}
+.filesx-tag {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 32px;
+}
+.filesx-tag-name {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 4px;
+    max-width: 60%;
+    overflow-wrap: anywhere;
+    font-weight: 600;
+    text-align: start;
+}
+span.filesx-tag-name {
+    padding-inline-start: 20px;
+}
+button.filesx-tag-name {
+    cursor: pointer;
+}
+.filesx-tag-name svg {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    color: var(--filesx-quiet);
+    transition: rotate 140ms ease-out;
+}
+/* The words of the file run from left to right in every language, so its arrows are never turned round. */
+[dir='rtl'] .filesx-tag-name svg {
+    scale: none !important;
+}
+.filesx-tag-name svg[data-open] {
+    rotate: 90deg;
+}
+.filesx-tag-kind {
+    flex: none;
+    font-size: 12px;
+    color: var(--filesx-quiet);
+}
+.filesx-tag-value {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    text-align: start;
+}
+.filesx-tag-edit {
+    padding: 4px 8px;
+    border-radius: 6px;
+    cursor: text;
+    transition: background-color 120ms ease-out;
+}
+.filesx-tag-edit:hover {
+    background: color-mix(in oklab, var(--foreground) 8%, transparent);
+}
+.filesx-tag-numbers {
+    max-width: 90ch;
+    padding-block: 4px 8px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--filesx-quiet);
+    overflow-wrap: anywhere;
+}
+.filesx-area {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    resize: vertical;
+}
+.filesx-view-save {
+    position: sticky;
+    bottom: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    padding-block: 12px;
+    background: var(--background);
+}
+.filesx-view-save > span,
+.filesx-pages > span {
+    margin-inline-end: auto;
+}
+
+.filesx-sheet {
+    max-height: 68dvh;
+    overflow: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--card);
+    color: var(--card-foreground);
+    font-size: 13px;
+    text-align: start;
+}
+.filesx-sheet table {
+    min-width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+.filesx-sheet th,
+.filesx-sheet td {
+    max-width: 420px;
+    padding: 8px 12px;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-align: start;
+}
+.filesx-sheet th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--card);
+    font-weight: 600;
+}
+.filesx-sheet td[data-kind='number'] {
+    font-variant-numeric: tabular-nums;
+}
+.filesx-cell-long {
+    cursor: pointer;
+    text-align: start;
+}
+.filesx-cell-long:hover {
+    text-decoration: underline;
+}
+.filesx-sheet-edit {
+    height: 64dvh;
+}
+.filesx-sheet-head,
+.filesx-sheet-row {
+    display: grid;
+    min-width: max-content;
+    height: 34px;
+}
+.filesx-sheet-head {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--card);
+}
+.filesx-sheet-body {
+    position: relative;
+}
+.filesx-sheet-row {
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+}
+.filesx-sheet-edit input {
+    min-width: 0;
+    height: 34px;
+    padding-inline: 10px;
+    border: 0;
+    border-inline-end: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    font-size: 13px;
+    text-overflow: ellipsis;
+}
+.filesx-sheet-head input {
+    font-weight: 600;
+}
+.filesx-sheet-edit input:focus {
+    outline: 2px solid var(--ring);
+    outline-offset: -2px;
+}
+.filesx-sheet-number {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-inline: 8px;
+    border-inline-end: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--card);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    color: var(--filesx-quiet, var(--muted-foreground));
+}
+.filesx-sheet-number button {
+    display: none;
+    width: 28px;
+    height: 28px;
+    align-items: center;
+    justify-content: center;
+    margin-inline-start: 2px;
+    cursor: pointer;
+}
+.filesx-sheet-number svg {
+    width: 14px;
+    height: 14px;
+}
+.filesx-sheet-row:hover .filesx-sheet-number button,
+.filesx-sheet-row:focus-within .filesx-sheet-number button {
+    display: inline-flex;
+}
+.filesx-pages {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+}
+.filesx-tail {
+    height: 68dvh;
+    max-height: none;
+}
+.filesx-inside button:focus-visible,
+.filesx-tags button:focus-visible,
+.filesx-sheet button:focus-visible,
+.filesx-media-box:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+}
+@media (max-width: 899px) {
+    .filesx-inside li {
+        grid-template-columns: minmax(0, 1fr) auto auto;
+        gap: 0 8px;
+    }
+    .filesx-inside-time,
+    .filesx-inside li > .filesx-inside-name + .filesx-help:not(.filesx-inside-time) {
+        display: none;
+    }
+    .filesx-tag,
+    .filesx-tag-edit {
+        min-height: 40px;
+    }
+    .filesx-view-find,
+    .filesx-view-pick {
+        flex: 1 1 100%;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .filesx-tag-name svg,
+    .filesx-tag-edit {
+        transition: none;
+    }
+}

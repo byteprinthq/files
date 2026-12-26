@@ -1,32 +1,20 @@
 import { Button, cn, DropdownMenuItem, http, Icon, toast, useCurrentServerRequired, usePanelNavigate, useServerPermission, type FileManagerSlotData, type FileRowSlotData } from '@pterodactyl/sdk';
-import { Clipboard, Eye, FilePlus2, HardDrive, History, Link2, Search, Star } from 'lucide-react';
-import { lazy, Suspense, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react';
+import { Clipboard, Eye, FilePlus2, FolderOpen, HardDrive, History, Link2, Search, Share2, Star, Upload } from 'lucide-react';
+import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { address, setFavourites, toFile, toFolder, toTool, useAbout, why, type About } from './api';
 import { Go } from './Go';
-import { ask, useAsk } from './ask';
+import { ask } from './ask';
+import { seen } from './desk/folders';
+import { kindOf } from './desk/kinds';
+import { toView, useOpenFile } from './desk/open';
+import { setPlace } from './desk/place';
 import { clean, isPackedText, isText, join, nameOf, pictureKind } from './paths';
 import { useRecent } from './recent';
+import { isRunning, useSendings } from './large/send';
 import { count } from './when';
 import { useWords } from './words';
 
-const Rename = lazy(() => import('./RenameMany'));
-const Template = lazy(() => import('./Template'));
-const Preview = lazy(() => import('./Preview'));
-
 const names = (files: FileManagerSlotData['files']) => new Set(files.map((file) => file.attributes.name));
-
-/** The dialogs, above the file manager so that they outlive the menus they come from. */
-export function Above() {
-    const open = useAsk();
-    const close = () => ask(null);
-    return (
-        <Suspense fallback={null}>
-            {open?.kind === 'rename' && <Rename {...open} onClose={close} />}
-            {open?.kind === 'template' && <Template {...open} onClose={close} />}
-            {open?.kind === 'preview' && <Preview {...open} onClose={close} />}
-        </Suspense>
-    );
-}
 
 export function Toolbar({ data }: { data: FileManagerSlotData }) {
     const { uuid, identifier } = useCurrentServerRequired().attributes;
@@ -34,6 +22,13 @@ export function Toolbar({ data }: { data: FileManagerSlotData }) {
     const { data: about, isPending } = useAbout(uuid);
     const recent = useRecent(uuid);
     const folder = clean(data.directory);
+
+    // The tree beside learns from the list what is in this folder, without asking for it again.
+    useEffect(() => setPlace(folder), [folder]);
+    useEffect(() => {
+        if (data.isFetching) return;
+        seen(uuid, folder, data.files.map(({ attributes: one }) => ({ name: one.name, folder: !one.is_file, link: one.is_symlink, size: one.size ?? 0, modified: Date.parse(one.modified_at) / 1000 })));
+    }, [uuid, folder, data.files, data.isFetching]);
 
     // Its place is kept, so that the list does not jump when the words are there.
     if (isPending || (about && !ready)) return <div className='filesx-toolbar filesx-waiting' aria-busy />;
@@ -51,6 +46,7 @@ export function Toolbar({ data }: { data: FileManagerSlotData }) {
                         {t('from_template')}
                     </button>
                 )}
+                {parts.large && <Send uuid={uuid} folder={folder} />}
                 {parts.pull && (
                     <Go destination={toTool(identifier, 'pull', here)} className='filesx-tool'>
                         <Icon icon={Link2} aria-hidden />
@@ -92,6 +88,18 @@ export function Toolbar({ data }: { data: FileManagerSlotData }) {
     );
 }
 
+/** Says how far a running one is, also when its window is closed. */
+function Send({ uuid, folder }: { uuid: string; folder: string }) {
+    const { t, locale } = useWords();
+    const running = useSendings().find((one) => one.uuid === uuid && isRunning(one));
+    return (
+        <button type='button' className='filesx-tool filesx-send' onClick={() => ask({ kind: 'large', folder })}>
+            <Icon icon={Upload} aria-hidden />
+            {running ? t(running.state === 'join' ? 'large_join' : 'large_far', { percent: new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format((running.sent / Math.max(1, running.file.size)) * 100) }) : t('large_send')}
+        </button>
+    );
+}
+
 function Favourite({ folder, favourites }: { folder: string; favourites: string[] }) {
     const { uuid } = useCurrentServerRequired().attributes;
     const { t } = useWords();
@@ -128,7 +136,7 @@ function Find({ data, about, folder }: { data: FileManagerSlotData; about: About
     const [open, setOpen] = useState(false);
     const [at, setAt] = useState(0);
     const list = useRef<HTMLUListElement>(null);
-    const reads = useServerPermission('file.read-content');
+    const openFile = useOpenFile(identifier, about);
     const wanted = text.trim().toLocaleLowerCase();
     const { hits, found } = useMemo(() => {
         if (!wanted) return { hits: [], found: 0 };
@@ -152,9 +160,8 @@ function Find({ data, about, folder }: { data: FileManagerSlotData; about: About
             setText('');
             void navigate(toFolder(identifier, path));
         } else if ((pictureKind(path) || isPackedText(path)) && about.parts.preview) ask({ kind: 'preview', path });
-        else if (reads && isText(path)) void navigate(toFile(identifier, path));
         // Nothing to open: choose it in the list, where all that can be done with it is.
-        else data.setSelectedFiles([hit.attributes.name]);
+        else void openFile(path, hit.attributes.size ?? 0).then((opened) => opened || data.setSelectedFiles([hit.attributes.name]));
     };
     const press = (event: KeyboardEvent) => {
         if (event.key === 'Escape') {
@@ -238,6 +245,16 @@ export function RowAction({ data }: { data: FileRowSlotData }) {
     return (
         <>
             <span hidden ref={letScroll} />
+            {parts.open && is_file && !['text', null].includes(kindOf(path)) && (
+                <DropdownMenuItem icon={FolderOpen} description={t('open_view_help')} destination={toView(identifier, path)}>
+                    {t('open_view')}
+                </DropdownMenuItem>
+            )}
+            {parts.share && is_file && (
+                <DropdownMenuItem icon={Share2} description={t('share_menu_help')} onClick={() => ask({ kind: 'share', path })}>
+                    {t('share')}
+                </DropdownMenuItem>
+            )}
             {parts.preview && is_file && (pictureKind(name) || isPackedText(name)) && (
                 <DropdownMenuItem icon={Eye} description={t('preview_help')} onClick={() => ask({ kind: 'preview', path })}>
                     {t('preview')}

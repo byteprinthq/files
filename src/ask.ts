@@ -4,7 +4,10 @@ import { useSyncExternalStore } from 'react';
 export type Ask =
     | { kind: 'rename'; folder: string; names: readonly string[]; there: ReadonlySet<string> }
     | { kind: 'template'; folder: string; there: ReadonlySet<string> }
-    | { kind: 'preview'; path: string };
+    | { kind: 'preview'; path: string }
+    | { kind: 'go'; beside?: boolean }
+    | { kind: 'share'; path: string }
+    | { kind: 'large'; folder: string };
 
 let open: Ask | null = null;
 const listeners = new Set<() => void>();
