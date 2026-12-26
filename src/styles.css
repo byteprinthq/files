@@ -246,6 +246,22 @@
 .filesx-place:hover {
     color: var(--foreground);
 }
+/* On a phone the folder has a line of its own: beside the name there is no room for both. */
+@media (max-width: 767px) {
+    .filesx-hit-head {
+        flex-wrap: wrap;
+        row-gap: 0;
+    }
+    .filesx-hit-head .filesx-name {
+        flex: 1 1 0;
+    }
+    .filesx-hit-head .filesx-place {
+        flex: 0 0 100%;
+        padding-block: 0 10px;
+        padding-inline-start: 26px;
+        text-align: start;
+    }
+}
 .filesx-lines {
     margin-bottom: 8px;
     overflow: hidden;
@@ -402,6 +418,10 @@ a.filesx-entry:hover,
 .filesx-big-place {
     display: block;
     overflow-wrap: anywhere;
+}
+/* The names read from left to right; the lines still begin where the page does. */
+[dir='rtl'] :is(.filesx-big-name, .filesx-big-place) {
+    text-align: right;
 }
 .filesx-big-place {
     font-size: 13px;

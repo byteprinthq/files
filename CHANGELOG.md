@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.1
+
+- In Arabic the two lines of a file in the list of the largest files begin on the same side
+- On a phone the folder of a search result stands on a line of its own and is no longer cut off
+
 ## 2.0.0
 
 Working with the files of a server as on your own computer.
